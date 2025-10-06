@@ -1,0 +1,205 @@
+{
+  "info": {
+    "name": "Azure Confidential Ledger Demo",
+    "description": "REST API collection for demonstrating Azure Confidential Ledger functionalities",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3002"
+    }
+  ],
+  "item": [
+    {
+      "name": "1. Health Check",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/health",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "health"]
+        },
+        "description": "Check API and ledger health status"
+      }
+    },
+    {
+      "name": "2. List All Endpoints",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/endpoints",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "endpoints"]
+        },
+        "description": "Get complete API documentation"
+      }
+    },
+    {
+      "name": "3. Write Custom Audit Entry",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"action\": \"user_login\",\n  \"userId\": \"john.doe@company.com\",\n  \"resourceId\": \"webapp-001\",\n  \"details\": {\n    \"loginMethod\": \"SSO\",\n    \"ipAddress\": \"192.168.1.100\",\n    \"userAgent\": \"Mozilla/5.0 (Windows NT 10.0; Win64; x64)\",\n    \"sessionId\": \"sess_123456\"\n  },\n  \"collection\": \"audit-logs\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/audit/write",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "audit", "write"]
+        },
+        "description": "Write a custom audit entry to the ledger"
+      }
+    },
+    {
+      "name": "4. Query Audit Entries",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/audit/query?collection=audit-logs",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "audit", "query"],
+          "query": [
+            {
+              "key": "collection",
+              "value": "audit-logs"
+            }
+          ]
+        },
+        "description": "Query audit entries from the ledger"
+      }
+    },
+    {
+      "name": "5. Verify Transaction Integrity",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/verify/2.85",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "verify", "2.85"]
+        },
+        "description": "Verify transaction integrity (replace 2.85 with actual transaction ID)"
+      }
+    },
+    {
+      "name": "6. Demo - Financial Transaction",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"amount\": 15000.50,\n  \"fromAccount\": \"ACC-001-SAVINGS\",\n  \"toAccount\": \"ACC-002-CHECKING\",\n  \"transactionType\": \"transfer\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/demo/financial-transaction",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "demo", "financial-transaction"]
+        },
+        "description": "Log a financial transaction (SOX compliance demo)"
+      }
+    },
+    {
+      "name": "7. Demo - Security Incident",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"incidentType\": \"unauthorized_access_attempt\",\n  \"severity\": \"high\",\n  \"description\": \"Multiple failed login attempts detected from suspicious IP\",\n  \"affectedSystems\": [\"web-app\", \"database\", \"auth-service\"]\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/demo/security-incident",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "demo", "security-incident"]
+        },
+        "description": "Log a security incident (ISO 27001 compliance demo)"
+      }
+    },
+    {
+      "name": "8. Demo - Data Access (GDPR)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"dataType\": \"personal_data\",\n  \"purpose\": \"customer_support\",\n  \"userRole\": \"support_agent\",\n  \"dataSubject\": \"customer_12345\",\n  \"userId\": \"agent.smith@company.com\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/demo/data-access",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "demo", "data-access"]
+        },
+        "description": "Log data access activity (GDPR compliance demo)"
+      }
+    },
+    {
+      "name": "9. Employee Access Scenario",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"action\": \"document_access\",\n  \"userId\": \"employee@company.com\",\n  \"resourceId\": \"confidential-report-2025.pdf\",\n  \"details\": {\n    \"accessType\": \"read\",\n    \"department\": \"finance\",\n    \"classification\": \"confidential\",\n    \"justification\": \"quarterly_review\"\n  }\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/audit/write",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "audit", "write"]
+        },
+        "description": "Log employee document access"
+      }
+    },
+    {
+      "name": "10. System Backup Scenario",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"action\": \"system_backup\",\n  \"userId\": \"backup-service\",\n  \"resourceId\": \"database-backup-20251006\",\n  \"details\": {\n    \"backupType\": \"full\",\n    \"dataSize\": \"250GB\",\n    \"duration\": \"45_minutes\",\n    \"status\": \"completed\",\n    \"checksum\": \"sha256:a1b2c3d4...\"\n  }\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/audit/write",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "audit", "write"]
+        },
+        "description": "Log system backup completion"
+      }
+    }
+  ]
+}

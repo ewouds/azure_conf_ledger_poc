@@ -1,0 +1,275 @@
+# Azure Confidential Ledger Demo - HTTP Requests
+# REST API collection for demonstrating Azure Confidential Ledger functionalities
+# 
+# Instructions:
+# 1. Install "REST Client" extension in VS Code
+# 2. Update the @baseUrl variable if needed
+# 3. Click "Send Request" above each HTTP request
+# 4. For verification requests, replace transaction IDs with actual values from previous responses
+
+@baseUrl = http://localhost:3002
+
+### Variables
+# @baseUrl = http://localhost:3002
+
+###############################################################################
+# 1. Health Check
+# Check API and ledger health status
+###############################################################################
+
+GET {{baseUrl}}/api/health
+
+###############################################################################
+# 2. List All Endpoints  
+# Get complete API documentation
+###############################################################################
+
+GET {{baseUrl}}/api/endpoints
+
+###############################################################################
+# 3. Write Custom Audit Entry
+# Write a custom audit entry to the ledger
+###############################################################################
+
+POST {{baseUrl}}/api/audit/write
+Content-Type: application/json
+
+{
+  "action": "user_login",
+  "userId": "john.doe@company.com",
+  "resourceId": "webapp-001",
+  "details": {
+    "loginMethod": "SSO",
+    "ipAddress": "192.168.1.100",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64)",
+    "sessionId": "sess_123456"
+  },
+  "collection": "audit-logs"
+}
+
+###############################################################################
+# 4. Query Audit Entries
+# Query audit entries from the ledger
+###############################################################################
+
+GET {{baseUrl}}/api/audit/query?collection=audit-logs
+
+###############################################################################
+# 5. Verify Transaction Integrity
+# Verify transaction integrity (replace 2.85 with actual transaction ID)
+###############################################################################
+
+GET {{baseUrl}}/api/verify/2.138
+
+###############################################################################
+# 6. Demo - Financial Transaction
+# Log a financial transaction (SOX compliance demo)
+###############################################################################
+
+POST {{baseUrl}}/api/demo/financial-transaction
+Content-Type: application/json
+
+{
+  "amount": 15000.50,
+  "fromAccount": "ACC-001-SAVINGS",
+  "toAccount": "ACC-002-CHECKING",
+  "transactionType": "transfer"
+}
+
+###############################################################################
+# 7. Demo - Security Incident
+# Log a security incident (ISO 27001 compliance demo)
+###############################################################################
+
+POST {{baseUrl}}/api/demo/security-incident
+Content-Type: application/json
+
+{
+  "incidentType": "unauthorized_access_attempt",
+  "severity": "high",
+  "description": "Multiple failed login attempts detected from suspicious IP",
+  "affectedSystems": ["web-app", "database", "auth-service"]
+}
+
+###############################################################################
+# 8. Demo - Data Access (GDPR)
+# Log data access activity (GDPR compliance demo)
+###############################################################################
+
+POST {{baseUrl}}/api/demo/data-access
+Content-Type: application/json
+
+{
+  "dataType": "personal_data",
+  "purpose": "customer_support",
+  "userRole": "support_agent",
+  "dataSubject": "customer_12345",
+  "userId": "agent.smith@company.com"
+}
+
+###############################################################################
+# 9. Employee Access Scenario
+# Log employee document access
+###############################################################################
+
+POST {{baseUrl}}/api/audit/write
+Content-Type: application/json
+
+{
+  "action": "document_access",
+  "userId": "employee@company.com",
+  "resourceId": "confidential-report-2025.pdf",
+  "details": {
+    "accessType": "read",
+    "department": "finance",
+    "classification": "confidential",
+    "justification": "quarterly_review"
+  }
+}
+
+###############################################################################
+# 10. System Backup Scenario
+# Log system backup completion
+###############################################################################
+
+POST {{baseUrl}}/api/audit/write
+Content-Type: application/json
+
+{
+  "action": "system_backup",
+  "userId": "backup-service",
+  "resourceId": "database-backup-20251006",
+  "details": {
+    "backupType": "full",
+    "dataSize": "250GB",
+    "duration": "45_minutes",
+    "status": "completed",
+    "checksum": "sha256:a1b2c3d4..."
+  }
+}
+
+###############################################################################
+# Additional Test Scenarios
+###############################################################################
+
+###############################################################################
+# 11. Query with Pagination
+# Query audit entries with pagination support
+###############################################################################
+
+GET {{baseUrl}}/api/audit/query?collection=audit-logs&fromTransactionId=2.80
+
+###############################################################################
+# 12. Query Financial Audit Trail
+# Query financial transactions specifically
+###############################################################################
+
+GET {{baseUrl}}/api/audit/query?collection=financial-audit
+
+###############################################################################
+# 13. Query Security Incident Log
+# Query security incidents specifically
+###############################################################################
+
+GET {{baseUrl}}/api/audit/query?collection=security-audit
+
+###############################################################################
+# 14. Query Privacy/GDPR Log
+# Query data access logs for GDPR compliance
+###############################################################################
+
+GET {{baseUrl}}/api/audit/query?collection=privacy-audit
+
+###############################################################################
+# 15. Custom Compliance Scenario - Healthcare
+# Log healthcare data access (HIPAA compliance)
+###############################################################################
+
+POST {{baseUrl}}/api/audit/write
+Content-Type: application/json
+
+{
+  "action": "patient_record_access",
+  "userId": "dr.smith@hospital.com",
+  "resourceId": "patient-12345-medical-record",
+  "details": {
+    "accessType": "read",
+    "department": "cardiology",
+    "purpose": "treatment",
+    "patientConsent": true,
+    "hipaaCompliant": true,
+    "sessionDuration": "15_minutes"
+  },
+  "collection": "healthcare-audit"
+}
+
+###############################################################################
+# 16. Custom Compliance Scenario - Government
+# Log classified document access (government compliance)
+###############################################################################
+
+POST {{baseUrl}}/api/audit/write
+Content-Type: application/json
+
+{
+  "action": "classified_document_access",
+  "userId": "analyst.jones@agency.gov",
+  "resourceId": "classified-report-2025-10-06",
+  "details": {
+    "clearanceLevel": "secret",
+    "accessReason": "intelligence_analysis",
+    "approvedBy": "supervisor.brown@agency.gov",
+    "accessDuration": "30_minutes",
+    "needToKnow": true
+  },
+  "collection": "government-audit"
+}
+
+###############################################################################
+# 17. Bulk Transaction Test
+# Write multiple audit entries for testing
+###############################################################################
+
+POST {{baseUrl}}/api/audit/write
+Content-Type: application/json
+
+{
+  "action": "bulk_data_processing",
+  "userId": "etl-service@company.com",
+  "resourceId": "batch-job-20251006-001",
+  "details": {
+    "recordsProcessed": 50000,
+    "processingTime": "2_hours",
+    "dataSource": "customer_database",
+    "dataDestination": "analytics_warehouse",
+    "dataTypes": ["personal_data", "financial_data", "behavioral_data"]
+  },
+  "collection": "data-processing-audit"
+}
+
+###############################################################################
+# 18. API Error Testing
+# Test with invalid transaction ID (should return error)
+###############################################################################
+
+GET {{baseUrl}}/api/verify/invalid-transaction-id
+
+###############################################################################
+# 19. Test Missing Required Fields
+# Test audit entry with missing required fields
+###############################################################################
+
+POST {{baseUrl}}/api/audit/write
+Content-Type: application/json
+
+{
+  "action": "test_missing_fields"
+  // Missing required "userId" field - should return 400 error
+}
+
+###############################################################################
+# 20. Root Endpoint
+# Get basic API information
+###############################################################################
+
+GET {{baseUrl}}/
