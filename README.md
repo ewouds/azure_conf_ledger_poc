@@ -34,7 +34,7 @@ This project demonstrates the core functionalities of **Azure Confidential Ledge
 
 ```bash
 # Clone and install dependencies
-git clone <your-repo>
+https://github.com/ewouds/azure_conf_ledger_poc.git
 cd azure_conf_ledger_poc
 npm install
 
